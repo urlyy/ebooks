@@ -15,6 +15,16 @@ npm run docs:dev
 
 如果托管地址带有子路径，构建时设置 `SITE_BASE`。例如 `SITE_BASE=/ebooks/ npm run docs:build`。
 
+## 夜间模式
+
+页面右上角有日夜切换按钮，点击即可在日间与夜间配色之间切换。
+
+- 首次访问时跟随系统的 `prefers-color-scheme` 设置。
+- 手动切换后会把选择保存在浏览器本地（`localStorage` 的 `bookshelf-color-scheme`），之后不再跟随系统，刷新和切换页面都会保持。想恢复跟随系统，清除该站点的本地存储即可。
+- 初始配色由 `docs/.vuepress/config.js` 里的内联脚本在首屏渲染前套用，避免先亮后暗的闪白。
+
+配色写在 `docs/.vuepress/styles/dark.styl`，开关组件为 `docs/.vuepress/components/ThemeToggle.vue`，由 `docs/.vuepress/enhanceApp.js` 挂载到页面右上角。
+
 ## 添加书籍
 
 1. 在 `docs/books/<书籍标识>/` 创建 `README.md`。参考现有书页设置 `title`、`heroText`、`tagline` 和 `actionLink`。有封面时，将文件放进 `docs/.vuepress/public/covers/`，并设置 `heroImage: /covers/<文件名>`。

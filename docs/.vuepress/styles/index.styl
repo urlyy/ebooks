@@ -56,3 +56,58 @@
   span
     color: lighten($textColor, 25%)
     font-size: .875rem
+
+// 让滚动条、表单控件跟随当前配色
+html
+  color-scheme light
+
+// 夜间模式开关（由 .vuepress/enhanceApp.js 独立挂载，固定在导航栏右侧）
+.theme-toggle
+  position: fixed
+  top: .675rem
+  right: 1.5rem
+  z-index: 25
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 2.25rem
+  height: 2.25rem
+  padding: 0
+  border: 1px solid transparent
+  border-radius: 50%
+  background-color: transparent
+  color: $textColor
+  cursor: pointer
+  transition: background-color .2s ease, border-color .2s ease
+
+  &:hover
+    background-color: rgba(0, 0, 0, .05)
+    border-color: $borderColor
+
+  &:focus-visible
+    outline: 2px solid $accentColor
+    outline-offset: 2px
+
+  .theme-toggle-icon
+    display: block
+    width: 1.15rem
+    height: 1.15rem
+
+  @media (max-width: $MQMobile)
+    right: 1rem
+
+// 给开关留出位置，避免和搜索框、导航链接重叠。
+// 主题把这些规则写在组件样式里，加载顺序在全局样式之后，因此这里提高一级权重。
+html .navbar .links
+  right: 4.4rem
+
+@media (max-width: $MQMobile)
+  html .navbar .site-name
+    width: calc(100vw - 11.6rem)
+
+@media print
+  .theme-toggle
+    display: none
+
+// 夜间模式配色，必须放在最后，才能覆盖上面的亮色规则
+@import './dark.styl'

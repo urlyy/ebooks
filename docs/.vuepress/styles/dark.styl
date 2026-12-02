@@ -1,0 +1,188 @@
+// 夜间模式配色
+//
+// 默认主题把颜色编译进了样式，这里只能在 html.dark 下覆盖。
+// 初始的 dark 类由 config.js 里的内联脚本在首屏渲染前设置，避免闪白。
+
+$darkBg = #16181d
+$darkSurface = #1c1f26
+$darkRaised = #22262e
+$darkBorder = #2e343f
+$darkText = #d7dde5
+$darkTextMuted = #98a1ae
+$darkInlineCode = rgba(255, 255, 255, .09)
+
+html.dark
+  color-scheme dark
+
+// 页面底色与正文
+html.dark,
+html.dark body
+  background-color $darkBg
+  color $darkText
+
+// 顶部导航
+html.dark .navbar
+  background-color $darkSurface
+  border-bottom-color $darkBorder
+
+html.dark .navbar .links
+  background-color $darkSurface
+
+html.dark .navbar .site-name
+  color $darkText
+
+// 搜索框
+html.dark .search-box input
+  color $darkText
+  background-color $darkRaised
+  border-color $darkBorder
+
+  &:focus
+    border-color $accentColor
+
+html.dark .search-box .suggestions
+  background-color $darkRaised
+  border-color $darkBorder
+
+html.dark .search-box .suggestion
+  a
+    color $darkText
+
+  &.focused
+    background-color #2b313a
+
+// 下拉菜单
+html.dark .dropdown-wrapper .nav-dropdown
+  background-color $darkRaised
+  border-color $darkBorder
+  border-bottom-color $darkBorder
+
+html.dark .dropdown-wrapper .nav-dropdown .dropdown-item h4
+  border-top-color $darkBorder
+
+// 侧栏
+html.dark .sidebar
+  background-color $darkSurface
+  border-right-color $darkBorder
+
+html.dark .sidebar .nav-links
+  border-bottom-color $darkBorder
+
+html.dark a.sidebar-link,
+html.dark .sidebar-heading
+  color $darkText
+
+// 正文内的行内代码
+html.dark .theme-default-content code
+  color #e6edf3
+  background-color $darkInlineCode
+
+// 代码块本身两种配色下都是深色，保持原样
+html.dark .theme-default-content pre code
+  color #fff
+  background-color transparent
+
+// 引用块
+html.dark blockquote
+  color $darkTextMuted
+  border-left-color $darkBorder
+
+// 分割线、标题下划线
+html.dark hr
+  border-top-color $darkBorder
+
+html.dark h2
+  border-bottom-color $darkBorder
+
+// 表格
+html.dark table tr
+  border-top-color $darkBorder
+
+html.dark table tr:nth-child(2n)
+  background-color #1a1e25
+
+html.dark th,
+html.dark td
+  border-color $darkBorder
+
+// 键盘按键
+html.dark kbd
+  background-color $darkRaised
+  border-color $darkBorder
+
+// 提示块
+html.dark .custom-block.tip
+  background-color #1b2a24
+  border-color #2f6f52
+
+html.dark .custom-block.warning
+  background-color rgba(255, 229, 100, .08)
+  border-color #8a7a1f
+  color #e8dfae
+
+  .custom-block-title
+    color #f0e6a8
+
+  a
+    color $darkText
+
+html.dark .custom-block.danger
+  background-color rgba(255, 90, 90, .1)
+  border-color #a33333
+  color #f3c4c4
+
+  .custom-block-title
+    color #f5b3b3
+
+  a
+    color $darkText
+
+html.dark .custom-block.details
+  background-color $darkRaised
+
+// 示例块
+html.dark p.demo
+  border-color $darkBorder
+
+// 页脚信息
+html.dark .page-edit .edit-link a,
+html.dark .page-edit .last-updated .prefix,
+html.dark .page-edit .last-updated .time
+  color $darkTextMuted
+
+html.dark .page-nav .inner
+  border-top-color $darkBorder
+
+// 书页的 Hero 与特性区
+html.dark .home .hero .description
+  color $darkTextMuted
+
+html.dark .home .features,
+html.dark .home .footer
+  border-top-color $darkBorder
+
+html.dark .home .feature h2
+  color $darkText
+
+html.dark .home .feature p,
+html.dark .home .footer
+  color $darkTextMuted
+
+// 书架卡片
+html.dark .book-grid .book-card
+  border-color $darkBorder
+  color $darkText
+
+html.dark .book-cover
+  background-color #20242b
+
+html.dark .book-info span
+  color $darkTextMuted
+
+// 夜间模式开关
+html.dark .theme-toggle
+  color $darkText
+
+html.dark .theme-toggle:hover
+  background-color rgba(255, 255, 255, .08)
+  border-color $darkBorder

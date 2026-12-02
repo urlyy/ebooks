@@ -24,6 +24,26 @@ for (const [book, editions] of Object.entries(books)) {
   }
 }
 
+// 在首屏渲染前套用已保存的配色，避免先亮后暗的闪白。
+// 存储键与 components/ThemeToggle.vue 中的 STORAGE_KEY 保持一致。
+const colorSchemeScript = `(function () {
+  try {
+    var stored = window.localStorage.getItem('bookshelf-color-scheme')
+    var prefersDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    if (stored === 'light' || (stored !== 'dark' && !prefersDark)) {
+      return
+    }
+    document.documentElement.classList.add('dark')
+    var meta = document.querySelector('meta[name="theme-color"]')
+    if (!meta) {
+      meta = document.createElement('meta')
+      meta.setAttribute('name', 'theme-color')
+      document.head.appendChild(meta)
+    }
+    meta.setAttribute('content', '#16181d')
+  } catch (error) {}
+})()`
+
 module.exports = {
   base,
   dest: path.resolve(__dirname, '../../dist'),
@@ -35,7 +55,8 @@ module.exports = {
     }
   },
   head: [
-    ['link', { rel: 'icon', href: '/favicon.png' }]
+    ['link', { rel: 'icon', href: '/favicon.png' }],
+    ['script', {}, colorSchemeScript]
   ],
   themeConfig: {
     nav: [{ text: '书架', link: '/' }],
