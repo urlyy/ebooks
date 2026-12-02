@@ -1,0 +1,12 @@
+{
+  "name": "ebooks",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "docs:dev": "node --openssl-legacy-provider node_modules/vuepress/cli.js dev docs",
+    "docs:build": "node --openssl-legacy-provider node_modules/vuepress/cli.js build docs"
+  },
+  "devDependencies": {
+    "vuepress": "1.8.2"
+  }
+}

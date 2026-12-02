@@ -1,0 +1,58 @@
+.bookshelf-page .theme-default-content:not(.custom)
+  max-width: $homePageWidth
+
+.bookshelf-page .book-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr))
+  gap: 1.25rem
+  margin: 1.75rem 0 0
+  padding: 0
+  list-style: none
+
+.book-grid > li
+  display: flex
+
+.book-grid .book-card
+  display: flex
+  flex-direction: column
+  width: 100%
+  overflow: hidden
+  border: 1px solid $borderColor
+  border-radius: 8px
+  color: $textColor
+  text-decoration: none
+
+  &:hover, &:focus-visible
+    border-color: $accentColor
+    text-decoration: none
+
+  &:focus-visible
+    outline: 2px solid $accentColor
+    outline-offset: 3px
+
+.book-cover
+  display: grid
+  place-items: center
+  grid-template-columns: minmax(0, 1fr)
+  grid-template-rows: minmax(0, 1fr)
+  aspect-ratio: 4 / 5
+  padding: 1rem
+  box-sizing: border-box
+  background: #f3f6f5
+  text-align: center
+
+  img
+    width: 100%
+    height: 100%
+    min-height: 0
+    object-fit: contain
+
+.book-info
+  display: grid
+  gap: .25rem
+  padding: .8rem 1rem
+  line-height: 1.5
+
+  span
+    color: lighten($textColor, 25%)
+    font-size: .875rem
